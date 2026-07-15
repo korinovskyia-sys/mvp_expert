@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Founder Feedback — Visual Reference v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --h-bg:          #0A0A0B;
+    --h-text:        #F3EFE8;
+    --h-text2:       #B3ADA5;
+    --h-text3:       #7D7974;
+    --h-text4:       #4A4642;
+    --h-accent:      #C8A46B;
+    --h-accent-h:    #D7B783;
+    --h-border:      rgba(200,164,107,0.28);
+    --h-divider:     rgba(200,164,107,0.18);
+    --h-divider-s:   rgba(200,164,107,0.12);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background: var(--h-bg);
+    color: var(--h-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sff{
+    background: var(--h-bg);
+    border-bottom: 1px solid var(--h-divider-s);
+    padding: clamp(64px,10vw,120px) clamp(24px,5vw,80px);
+  }
+  .sff-eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--h-accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .sff-eyebrow-line{
+    width: 32px; height: 1px;
+    background: var(--h-accent);
+    margin-bottom: 40px;
+  }
+
+  .sff-grid{
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+
+  /* ── Photo column ── */
+  .sff-photo{
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--h-border);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    min-height: 420px;
+    position: relative;
+  }
+  .sff-photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sff-photo-tag{
+    position: absolute;
+    left: 16px; bottom: 16px;
+    background: rgba(10,10,11,0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(200,164,107,0.3);
+    border-radius: 10px;
+    padding: 8px 14px;
+  }
+  .sff-photo-tag-name{
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--h-text);
+    line-height: 1.3;
+  }
+  .sff-photo-tag-role{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--h-accent);
+  }
+
+  /* ── Text column ── */
+  .sff-text{ display:flex; flex-direction:column; gap:22px; justify-content:center; }
+
+  .sff-about-label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--h-text3);
+  }
+
+  .sff-h2{
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(28px, 3.6vw, 40px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--h-text);
+  }
+  .sff-h2 .sff-accent{
+    background: linear-gradient(135deg, #C8A46B 0%, #E2C080 45%, #B8924A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .sff-body{
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--h-text2);
+    max-width: 50ch;
+  }
+  .sff-body b{ color: var(--h-text); font-weight: 600; }
+
+  /* ── Stats row (moved from hero founder-bar) ── */
+  .sff-stats{
+    display: flex;
+    gap: 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--h-divider-s);
+    border-bottom: 1px solid var(--h-divider-s);
+  }
+  .sff-stat{
+    padding-right: 32px;
+    margin-right: 32px;
+    border-right: 1px solid var(--h-divider-s);
+  }
+  .sff-stat:last-child{ border-right:none; padding-right:0; margin-right:0; }
+  .sff-stat-n{
+    display:block;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--h-accent);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .sff-stat-l{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--h-text3);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .sff-caption{
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--h-text3);
+    padding-left: 16px;
+    border-left: 2px solid var(--h-divider);
+  }
+
+  .sff-cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #D6B47A 0%, #C49D60 100%);
+    color: #0A0A0B;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    border-radius: 18px;
+    white-space: nowrap;
+    text-decoration: none;
+    align-self: flex-start;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+  .sff-cta:hover{ background: linear-gradient(180deg, #E0BF88 0%, #D0A96E 100%); }
+
+  @media (max-width: 900px){
+    .sff-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .sff{ padding: 56px 20px; }
+    .sff-photo{ min-height: 320px; }
+    .sff-stats{ flex-wrap: wrap; gap: 20px; }
+    .sff-stat{ border-right:none; padding-right:0; margin-right:0; }
+  }
+</style>
+</head>
+<body>
+
+<section class="sff" id="founder-feedback">
+  <div class="sff-eyebrow">Founder Feedback</div>
+  <div class="sff-eyebrow-line"></div>
+
+  <div class="sff-grid">
+
+    <div class="sff-photo">
+      <img src="assets/founder-photo.jpg" alt="Alex Korinovskyi, founder of MVP Expert">
+      <div class="sff-photo-tag">
+        <div class="sff-photo-tag-name">Alex Korinovskyi</div>
+        <div class="sff-photo-tag-role">Founder, MVP Expert</div>
+      </div>
+    </div>
+
+    <div class="sff-text">
+      <div class="sff-about-label">Alex Korinovskyi — Founder</div>
+
+      <h2 class="sff-h2">Get <span class="sff-accent">Founder Feedback</span> on your actual launch.</h2>
+
+      <p class="sff-body">Send your product and your questions. Get back a personal review — <b>your offer assessed, your questions answered, your next steps defined.</b></p>
+
+      <div class="sff-stats">
+        <div class="sff-stat">
+          <span class="sff-stat-n">6</span>
+          <span class="sff-stat-l">Years building<br>ed-products</span>
+        </div>
+        <div class="sff-stat">
+          <span class="sff-stat-n">2</span>
+          <span class="sff-stat-l">Active online<br>schools</span>
+        </div>
+        <div class="sff-stat">
+          <span class="sff-stat-n">160+</span>
+          <span class="sff-stat-l">Team<br>members</span>
+        </div>
+      </div>
+
+      <p class="sff-caption">Not a forum thread. Not an AI template. A working founder, reviewing your actual launch.</p>
+
+      <a href="#register" class="sff-cta">Register for the free workshop &nbsp;→</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

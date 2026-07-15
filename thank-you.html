@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вы зарегистрированы — MVP Expert</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ty-page { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 48px var(--px); }
+    .ty-inner { max-width: 520px; width: 100%; }
+    .ty-check { width: 56px; height: 56px; border: 1.5px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 22px; font-weight: 700; margin-bottom: 36px; }
+    .ty-title { font-family: var(--font-display); font-size: clamp(36px, 7vw, 56px); font-weight: 700; color: var(--text); letter-spacing: -0.035em; line-height: 1.0; margin-bottom: 16px; }
+    .ty-sub { color: var(--text-muted); font-size: 16px; margin-bottom: 48px; line-height: 1.65; }
+    .ty-bonus { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 28px; margin-bottom: 40px; position: relative; overflow: hidden; }
+    .ty-bonus::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+    .ty-bonus-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .ty-bonus-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
+    .ty-bonus-note { font-size: 14px; color: var(--text-muted); }
+    .ty-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--text-muted); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease; }
+    .ty-back:hover { color: var(--text); transform: translateX(-3px); }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <main class="ty-page">
+    <div class="ty-inner">
+      <div class="ty-check" aria-hidden="true">✓</div>
+      <h1 class="ty-title">Вы зарегистрированы.</h1>
+      <p class="ty-sub">Детали вебинара придут на вашу почту.<br>Проверьте «Промоакции» или «Спам» — на всякий случай.</p>
+
+      <div class="ty-bonus">
+        <p class="ty-bonus-label">Ваш бонус</p>
+        <p class="ty-bonus-title">«Как проверить спрос на свой курс до того как его записать»</p>
+        <p class="ty-bonus-note">PDF-гайд уже отправлен на ваш email вместе с подтверждением регистрации.</p>
+      </div>
+
+      <a href="index.html" class="ty-back">← Вернуться на главную</a>
+    </div>
+  </main>
+</body>
+</html>
